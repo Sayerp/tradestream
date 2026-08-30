@@ -51,15 +51,16 @@ The engineering difficulty is in Section 7 (Design Questions) and Section 9 (Pos
 ## 4. System Architecture Flow
 
 ```mermaid
+%%{init: {"theme": "dark"}}%%
 graph TD
-    Market[Free Market Feed<br/>Crypto / delayed equities]
-    Ingest[Python Producer]
-    KTicks(Kafka Topic:<br/>market-ticks)
-    KOrders(Kafka Topic:<br/>user-orders)
-    Flink{{Apache Flink<br/>Stateful PnL Engine}}
-    State[(Redis<br/>Latest Valuations)]
-    Backend[WebSocket Server<br/>+ Order Intake]
-    UI[TypeScript Frontend<br/>TradingView Charts]
+    Market["Free Market Feed<br>Crypto / delayed equities"]
+    Ingest["Python Producer"]
+    KTicks("Kafka Topic:<br>market-ticks")
+    KOrders("Kafka Topic:<br>user-orders")
+    Flink{{"Apache Flink<br>Stateful PnL Engine"}}
+    State[("Redis<br>Latest Valuations")]
+    Backend["WebSocket Server<br>+ Order Intake"]
+    UI["TypeScript Frontend<br>TradingView Charts"]
 
     Market -->|WebSocket| Ingest
     Ingest -->|Publish JSON| KTicks
